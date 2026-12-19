@@ -96,7 +96,8 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
     const targetX = desktopRightOffset * Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.05, 0.2));
     root.position.x = THREE.MathUtils.lerp(root.position.x, targetX, 1 - Math.exp(-5 * dt));
 
-    const heroScale = size.width >= 900 ? 0.88 + THREE.MathUtils.smoothstep(p, 0.05, 0.2) * 0.12 : 0.82;
+    // Smoothly fade the pedestal away once the user leaves the Hero
+    const heroScale = size.width >= 900 ? 0.84 + THREE.MathUtils.smoothstep(p, 0.05, 0.2) * 0.16 : 0.78;
     root.scale.setScalar(heroScale);
 
     // Gentle tilt toward pointer on hero, calmer when passing through
@@ -172,6 +173,9 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
 
   return (
     <group ref={rootRef} position={[0, 0, 0]}>
+      {/* Lift the entire Core sculpture slightly up so even the widest outer ring
+          never clips or mixes into the blue plate below */}
+      <group position={[0, 0.85, 0]}>
       {/* Dark anodised metallic icosahedral lattice struts */}
       <instancedMesh
         ref={strutsRef}
@@ -243,26 +247,21 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
           blending={THREE.AdditiveBlending}
         />
       </mesh>
-
-      {/* Crisp blue pedestal plate locked directly underneath the Core */}
-      <group position={[0, -2.55, 0]}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[3.1, 64]} />
-          <meshBasicMaterial
-            color={isLight ? '#2563eb' : '#123a8c'}
-            transparent
-            opacity={isLight ? 0.28 : 0.42}
-          />
-        </mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-          <ringGeometry args={[3.04, 3.12, 64]} />
-          <meshBasicMaterial
-            color={isLight ? '#1d4ed8' : '#3d7bff'}
-            transparent
-            opacity={isLight ? 0.65 : 0.6}
-          />
-        </mesh>
       </group>
+
+      {/* Original sleek deep-blue circular plate positioned cleanly BELOW the rings */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.35, 0]} receiveShadow>
+        <circleGeometry args={[3.9, 64]} />
+        <meshPhysicalMaterial
+          color={isLight ? '#64748b' : '#0a255e'}
+          emissive={isLight ? '#1e3a8a' : '#061a44'}
+          emissiveIntensity={isLight ? 0.12 : 0.45}
+          metalness={isLight ? 0.35 : 0.78}
+          roughness={isLight ? 0.55 : 0.38}
+          clearcoat={0.25}
+          clearcoatRoughness={0.35}
+        />
+      </mesh>
     </group>
   );
 }

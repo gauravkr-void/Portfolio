@@ -201,11 +201,11 @@ export default function ExperienceShell() {
 
       {/* Full semantic HTML chapters layered cleanly over the persistent WebGL canvas */}
       <main id="main-content" className="relative z-10">
-        {/* CHAPTER 01 — CORE (HERO: Crisp flush-left copy, Right-side 3D Lattice Core) */}
+        {/* CHAPTER 01 — CORE (HERO: Balanced left copy, Right-side 3D Lattice Core) */}
         <section
           id="core"
           aria-labelledby="hero-heading"
-          className="relative flex min-h-[100svh] flex-col justify-between px-4 pb-14 pt-28 sm:px-8 sm:pb-16"
+          className="relative flex min-h-[100svh] flex-col justify-between px-5 pb-14 pt-28 sm:px-10 sm:pb-16 lg:pl-20 lg:pr-12 xl:pl-28"
         >
           <div className="flex w-full flex-1 flex-col justify-between">
             <p className="hud-label text-xs text-silver-300 text-left">

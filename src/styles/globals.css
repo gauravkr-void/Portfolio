@@ -1,0 +1,190 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Comfortable base font scale across laptops & wide desktop monitors */
+  html {
+    background-color: var(--void);
+    color: var(--silver-100);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-size: 16.5px;
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
+  body {
+    background-color: var(--void);
+    color: var(--silver-100);
+    min-height: 100svh;
+    font-size: 1rem;
+    line-height: 1.68;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(61, 123, 255, 0.36);
+    color: var(--white);
+  }
+
+  /* Accessible 2px signal-blue focus rings — never removed */
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+}
+
+/* Signature hairline frame — high opacity so 3D lines never reduce text readability */
+.hud-frame {
+  position: relative;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(
+    180deg,
+    var(--frame-bg-top) 0%,
+    var(--frame-bg-bottom) 100%
+  );
+  box-shadow: var(--frame-shadow);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: var(--silver-300);
+  opacity: 0.65;
+}
+
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.hud-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+/* Low-opacity CSS vignette used on LOW / Lite modes */
+.css-vignette {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 38%,
+    rgba(var(--void-rgb), 0.78) 100%
+  );
+}
+
+/* Subtle horizontal film grid for Lite poster fallback */
+.lite-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hero-display {
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+  font-size: clamp(3rem, 9vw, 8.75rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--display-shadow);
+}
+
+.chapter-display {
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: var(--display-shadow);
+}
+
+/* Readable monospace labels — tighter tracking & medium weight for zero eye strain */
+.hud-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 206, 219, 0.28);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 123, 255, 0.7);
+}
+
+/* Travel indicator pulse */
+@keyframes signalDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+.animate-signal-drop {
+  animation: signalDrop 2.4s var(--ease-cinematic) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-signal-drop {
+    animation: none;
+    transform: translateY(50%);
+  }
+}
+
+/* Desktop-only custom cursor active state */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active select {
+    cursor: text;
+  }
+}

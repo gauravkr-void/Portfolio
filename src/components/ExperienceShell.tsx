@@ -201,56 +201,60 @@ export default function ExperienceShell() {
 
       {/* Full semantic HTML chapters layered cleanly over the persistent WebGL canvas */}
       <main id="main-content" className="relative z-10">
-        {/* CHAPTER 01 — CORE (HERO) */}
+        {/* CHAPTER 01 — CORE (HERO: Left-aligned copy, Right-side 3D Lattice Core) */}
         <section
           id="core"
           aria-labelledby="hero-heading"
-          className="relative flex min-h-[100svh] flex-col items-center justify-between px-4 pb-12 pt-28 text-center sm:px-8 sm:pb-16"
+          className="relative flex min-h-[100svh] flex-col justify-between px-5 pb-14 pt-28 sm:px-8 sm:pb-16 lg:px-14"
         >
-            <p className="hud-label text-xs text-silver-300/90">
+          <div className="mx-auto flex w-full max-w-shell flex-1 flex-col justify-between">
+            <p className="hud-label text-xs text-silver-300 text-left">
               01 · LATTICE CORE · {profile.location}
             </p>
 
-          <div className="my-auto flex flex-col items-center">
-            <h1 id="hero-heading" className="hero-display">
-              {profile.firstName.split('').map((char, idx) => (
-                <span key={`${char}-${idx}`} className="inline-block overflow-hidden align-bottom">
-                  <motion.span
-                    className="inline-block"
-                    initial={reducedMotion ? false : { y: '110%', opacity: 0 }}
-                    animate={{ y: '0%', opacity: 1 }}
-                    transition={{
-                      duration: 0.95,
-                      delay: reducedMotion ? 0 : 0.1 + idx * 0.05,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {char}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
+            <div className="my-auto flex max-w-2xl flex-col items-start text-left">
+              <h1 id="hero-heading" className="hero-display text-left">
+                {profile.firstName.split('').map((char, idx) => (
+                  <span key={`${char}-${idx}`} className="inline-block overflow-hidden align-bottom">
+                    <motion.span
+                      className="inline-block"
+                      initial={reducedMotion ? false : { y: '110%', opacity: 0 }}
+                      animate={{ y: '0%', opacity: 1 }}
+                      transition={{
+                        duration: 0.95,
+                        delay: reducedMotion ? 0 : 0.1 + idx * 0.05,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {char}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
 
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: reducedMotion ? 0 : 0.5 }}
-              className="mt-6 hud-label text-sm text-pure sm:text-base"
-            >
-              {profile.heroLines[0]}
-            </motion.p>
+              <motion.p
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: reducedMotion ? 0 : 0.5 }}
+                className="mt-6 hud-label text-sm text-pure sm:text-base"
+              >
+                {profile.heroLines[0]}
+              </motion.p>
 
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: reducedMotion ? 0 : 0.9 }}
-              className="mt-2 hud-label text-xs text-signal-soft sm:text-sm"
-            >
-              {profile.heroLines[1]}
-            </motion.p>
+              <motion.p
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: reducedMotion ? 0 : 0.9 }}
+                className="mt-2 hud-label text-xs text-signal-soft sm:text-sm"
+              >
+                {profile.heroLines[1]}
+              </motion.p>
+            </div>
+
+            <div className="flex items-end justify-start">
+              <ScrollIndicator />
+            </div>
           </div>
-
-          <ScrollIndicator />
         </section>
 
         {/* CHAPTER 02 — ABOUT ("Observation Chamber") */}

@@ -72,11 +72,11 @@ export default function SceneEnvironment({ tier, theme }: SceneEnvironmentProps)
 
       {/* Restrained blue rim light behind hero / depth corridor */}
       <spotLight
-        position={[0, 6, -12]}
-        intensity={45}
-        angle={0.75}
-        penumbra={0.8}
-        distance={65}
+        position={[2.5, 6, -10]}
+        intensity={isLight ? 14 : 20}
+        angle={0.68}
+        penumbra={0.9}
+        distance={50}
         color="#3d7bff"
       />
 

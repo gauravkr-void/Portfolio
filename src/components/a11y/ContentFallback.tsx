@@ -18,11 +18,11 @@ export default function ContentFallback() {
             'radial-gradient(circle, rgba(61,123,255,0.42) 0%, rgba(17,21,28,0.18) 52%, transparent 74%)',
         }}
       />
-      {/* Subtle geometric lattice SVG echoing The Core */}
+      {/* Subtle geometric lattice SVG echoing The Core (framed right on desktop) */}
       <svg
         viewBox="0 0 600 600"
         fill="none"
-        className="absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 opacity-20 sm:h-[640px] sm:w-[640px]"
+        className="absolute left-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 opacity-20 sm:h-[580px] sm:w-[580px] lg:left-[70%]"
       >
         <circle cx="300" cy="300" r="240" stroke="#323B48" strokeWidth="1" />
         <circle cx="300" cy="300" r="186" stroke="#3D7BFF" strokeWidth="0.8" />

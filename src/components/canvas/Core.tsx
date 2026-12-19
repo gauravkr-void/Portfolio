@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { liveMotion } from '@/lib/store';
 
@@ -27,6 +27,7 @@ interface StrutTransform {
  */
 export default function Core({ reducedMotion, theme }: CoreProps) {
   const isLight = theme === 'light';
+  const { size } = useThree();
   const rootRef = useRef<THREE.Group>(null);
   const strutsRef = useRef<THREE.InstancedMesh>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
@@ -87,8 +88,14 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
 
     const p = liveMotion.smoothProgress;
 
-    // Gentle tilt toward pointer on hero, calmer when passing through
+    // Frame the Core cleanly on the RIGHT side during Hero on desktop,
+    // easing back to center as the camera travels toward About.
     const heroWeight = Math.max(0, 1 - p * 4.5);
+    const desktopRightOffset = size.width >= 900 ? 2.65 : size.width >= 768 ? 1.85 : 0;
+    const targetX = desktopRightOffset * Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.05, 0.2));
+    root.position.x = THREE.MathUtils.lerp(root.position.x, targetX, 1 - Math.exp(-5 * dt));
+
+    // Gentle tilt toward pointer on hero, calmer when passing through
     if (!reducedMotion) {
       root.rotation.y += dt * 0.09;
       root.rotation.x = THREE.MathUtils.lerp(

@@ -603,7 +603,7 @@ export default function ExperienceShell() {
                       href={social.href}
                       target={social.external ? '_blank' : undefined}
                       rel={social.external ? 'noopener noreferrer' : undefined}
-                      className="group flex min-h-[54px] items-center justify-between border border-metal-700 bg-ink/80 px-5 py-3.5 transition hover:border-signal hover:bg-signal/10"
+                      className="group flex min-h-[54px] items-center justify-between border border-metal-700 bg-ink px-5 py-3.5 transition hover:border-signal hover:bg-signal hover:text-void"
                     >
                       <span className="inline-flex items-center gap-3 hud-label text-pure">
                         <Icon className="h-4 w-4 text-signal-soft" aria-hidden="true" />

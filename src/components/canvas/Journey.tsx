@@ -52,15 +52,15 @@ export default function Journey({ theme }: { theme: 'dark' | 'light' }) {
                       isActive
                         ? '#2563eb'
                         : isLight
-                        ? '#cbd5e1'
+                        ? '#475569'
                         : '#1b212b'
                     }
                     emissive={isActive ? '#3d7bff' : '#000000'}
                     emissiveIntensity={isActive ? 0.55 : 0}
-                    metalness={isLight ? 0.15 : 0.88}
-                    roughness={isLight ? 0.65 : 0.3}
+                    metalness={isLight ? 0.35 : 0.88}
+                    roughness={isLight ? 0.52 : 0.3}
                     transparent={isLight}
-                    opacity={isLight ? (isActive ? 0.55 : 0.38) : 1}
+                    opacity={isLight ? (isActive ? 0.78 : 0.58) : 1}
                   />
                 </mesh>
                 <mesh>

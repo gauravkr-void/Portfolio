@@ -11,8 +11,6 @@ import { useSystemStore } from '@/lib/store';
 export default function Cursor() {
   const isTouch = useIsTouch();
   const reducedMotion = useSystemStore((s) => s.reducedMotion);
-  const theme = useSystemStore((s) => s.theme);
-  const isLight = theme === 'light';
   const ringRef = useRef<HTMLDivElement>(null);
   const [hoveringInteractive, setHoveringInteractive] = useState(false);
   const [hiddenInInput, setHiddenInInput] = useState(false);
@@ -69,22 +67,22 @@ export default function Cursor() {
 
   if (!enabled) return null;
 
-  // High-contrast polarity: black ring on Day (light) mode, white ring on Night (dark) mode.
-  const strokeColor = isLight ? '#0f172a' : '#ffffff';
-  const hoverFill = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.1)';
-
+  // Auto-inverting high-contrast ring using mix-blend-mode: difference.
+  // Turns WHITE on black backgrounds, BLACK on white text/cards/day mode,
+  // and keeps the exact same size (22px default / 42px interactive hover).
   return (
     <div
       ref={ringRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[999] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-[width,height,opacity,border-color,background-color] duration-150"
+      className="pointer-events-none fixed left-0 top-0 z-[999] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-[width,height,opacity,background-color] duration-150"
       style={{
         width: hoveringInteractive ? 42 : 22,
         height: hoveringInteractive ? 42 : 22,
         borderRadius: '9999px',
-        border: `1.75px solid ${strokeColor}`,
+        border: '1.75px solid #ffffff',
+        mixBlendMode: 'difference',
         opacity: hiddenInInput ? 0 : 1,
-        backgroundColor: hoveringInteractive ? hoverFill : 'transparent',
+        backgroundColor: hoveringInteractive ? 'rgba(255, 255, 255, 0.16)' : 'transparent',
       }}
     >
       <span
@@ -92,7 +90,7 @@ export default function Cursor() {
           width: 3,
           height: 3,
           borderRadius: '9999px',
-          backgroundColor: strokeColor,
+          backgroundColor: '#ffffff',
         }}
       />
     </div>

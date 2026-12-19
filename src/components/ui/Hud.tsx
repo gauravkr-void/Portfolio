@@ -44,7 +44,7 @@ export default function Hud() {
       // Ignore storage errors.
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'light' ? '#eef2f7' : '#020306');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#c9d3df' : '#020306');
   };
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export default function Hud() {
             onClick={handleToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to Day mode' : 'Switch to Night mode'}
             title={theme === 'dark' ? 'Switch to Day mode' : 'Switch to Night mode'}
-            className="flex min-h-[42px] items-center gap-2 border border-metal-500/80 bg-ink/90 px-3.5 py-2 hud-label text-pure transition hover:border-signal hover:text-signal-soft"
+            className="flex min-h-[42px] items-center gap-2 border border-metal-500/80 bg-ink px-3.5 py-2 hud-label text-pure transition hover:border-signal hover:text-signal-soft"
           >
             {theme === 'dark' ? (
               <>
@@ -117,7 +117,7 @@ export default function Hud() {
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="chapter-menu-overlay"
-            className="flex min-h-[42px] items-center gap-2.5 border border-metal-500/80 bg-ink/90 px-4 py-2 hud-label text-pure transition hover:border-signal hover:text-signal-soft"
+            className="flex min-h-[42px] items-center gap-2.5 border border-metal-500/80 bg-ink px-4 py-2 hud-label text-pure transition hover:border-signal hover:text-signal-soft"
           >
             <span
               aria-hidden="true"

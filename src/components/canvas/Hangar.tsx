@@ -32,15 +32,15 @@ export default function Hangar({ reducedMotion, theme }: HangarProps) {
     <group position={ZONE_ORIGINS.hangar}>
       {/* Receding hangar floor grid */}
       <gridHelper
-        args={[70, 36, isLight ? '#60a5fa' : '#3d7bff', isLight ? '#cbd5e1' : '#1b212b']}
+        args={[70, 36, isLight ? '#2563eb' : '#3d7bff', isLight ? '#64748b' : '#1b212b']}
         position={[0, -1.9, 0]}
       />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.93, 0]} receiveShadow>
         <planeGeometry args={[80, 48]} />
         <meshStandardMaterial
-          color={isLight ? '#e2e8f0' : '#05080f'}
-          metalness={isLight ? 0.1 : 0.8}
-          roughness={isLight ? 0.82 : 0.48}
+          color={isLight ? '#b4c1d1' : '#05080f'}
+          metalness={isLight ? 0.2 : 0.8}
+          roughness={isLight ? 0.72 : 0.48}
         />
       </mesh>
 

@@ -88,12 +88,16 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
 
     const p = liveMotion.smoothProgress;
 
-    // Frame the Core cleanly on the RIGHT side during Hero on desktop,
-    // easing back to center as the camera travels toward About.
+    // Frame the Core cleanly on the RIGHT side during Hero with generous space
+    // between GAURAV and the outer orbit rings; ease back to center toward About.
     const heroWeight = Math.max(0, 1 - p * 4.5);
-    const desktopRightOffset = size.width >= 900 ? 2.65 : size.width >= 768 ? 1.85 : 0;
+    const desktopRightOffset =
+      size.width >= 1200 ? 3.55 : size.width >= 900 ? 2.95 : size.width >= 768 ? 2.0 : 0;
     const targetX = desktopRightOffset * Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.05, 0.2));
     root.position.x = THREE.MathUtils.lerp(root.position.x, targetX, 1 - Math.exp(-5 * dt));
+
+    const heroScale = size.width >= 900 ? 0.88 + THREE.MathUtils.smoothstep(p, 0.05, 0.2) * 0.12 : 0.82;
+    root.scale.setScalar(heroScale);
 
     // Gentle tilt toward pointer on hero, calmer when passing through
     if (!reducedMotion) {
@@ -177,10 +181,10 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
       >
         <cylinderGeometry args={[0.022, 0.022, 1, 6]} />
         <meshPhysicalMaterial
-          color={isLight ? '#cbd5e1' : '#1b212b'}
-          metalness={isLight ? 0.35 : 0.9}
-          roughness={isLight ? 0.45 : 0.32}
-          clearcoat={isLight ? 0.15 : 0.35}
+          color={isLight ? '#475569' : '#1b212b'}
+          metalness={isLight ? 0.55 : 0.9}
+          roughness={isLight ? 0.38 : 0.32}
+          clearcoat={0.3}
           clearcoatRoughness={0.28}
         />
       </instancedMesh>
@@ -200,24 +204,24 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
       <mesh ref={ring1Ref} rotation={[Math.PI / 3.1, 0.4, 0]}>
         <torusGeometry args={[2.2, 0.016, 12, 120]} />
         <meshPhysicalMaterial
-          color={isLight ? '#94a3b8' : '#323b48'}
-          metalness={isLight ? 0.3 : 0.9}
-          roughness={isLight ? 0.45 : 0.28}
+          color={isLight ? '#64748b' : '#323b48'}
+          metalness={isLight ? 0.5 : 0.9}
+          roughness={isLight ? 0.4 : 0.28}
           clearcoat={0.3}
         />
       </mesh>
 
       <mesh ref={ring2Ref} rotation={[-Math.PI / 4.2, Math.PI / 5, 0.2]}>
         <torusGeometry args={[2.9, 0.012, 12, 140]} />
-        <meshBasicMaterial color={isLight ? '#60a5fa' : '#3d7bff'} transparent opacity={isLight ? 0.42 : 0.55} />
+        <meshBasicMaterial color={isLight ? '#2563eb' : '#3d7bff'} transparent opacity={isLight ? 0.65 : 0.55} />
       </mesh>
 
       <mesh ref={ring3Ref} rotation={[Math.PI / 2.2, -0.35, 0.6]}>
         <torusGeometry args={[3.6, 0.014, 12, 160]} />
         <meshPhysicalMaterial
-          color={isLight ? '#cbd5e1' : '#1b212b'}
-          metalness={isLight ? 0.3 : 0.9}
-          roughness={isLight ? 0.5 : 0.36}
+          color={isLight ? '#64748b' : '#1b212b'}
+          metalness={isLight ? 0.45 : 0.9}
+          roughness={isLight ? 0.44 : 0.36}
           clearcoat={0.25}
         />
       </mesh>

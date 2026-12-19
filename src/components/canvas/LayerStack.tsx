@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { RoundedBox, Text } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ZONE_ORIGINS } from '@/lib/rail';
 import type { QualityTier } from '@/lib/quality';
@@ -17,6 +17,8 @@ interface LayerStackProps {
 
 export default function LayerStack({ tier, reducedMotion, theme }: LayerStackProps) {
   const isLight = theme === 'light';
+  const { size } = useThree();
+  const floorGroupRef = useRef<THREE.Group>(null);
   const slabRefs = useRef<(THREE.Group | null)[]>([]);
   const signalLineRef = useRef<THREE.Mesh>(null);
   const activeLayerId = useSystemStore((s) => s.activeLayerId);
@@ -27,6 +29,20 @@ export default function LayerStack({ tier, reducedMotion, theme }: LayerStackPro
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const p = liveMotion.smoothProgress;
+
+    // Shift the blue circular chamber plate RIGHT underneath the Core during Hero,
+    // easing back to center as the camera enters About.
+    if (floorGroupRef.current) {
+      const desktopRightOffset =
+        size.width >= 1200 ? 6.2 : size.width >= 900 ? 4.8 : size.width >= 768 ? 3.2 : 0;
+      const targetX =
+        desktopRightOffset * Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.06, 0.22));
+      floorGroupRef.current.position.x = THREE.MathUtils.lerp(
+        floorGroupRef.current.position.x,
+        targetX,
+        1 - Math.exp(-5 * dt)
+      );
+    }
 
     // Explode smoothly inside About (0.19 -> 0.37)
     const explode = THREE.MathUtils.smoothstep(p, 0.18, 0.32);
@@ -54,23 +70,25 @@ export default function LayerStack({ tier, reducedMotion, theme }: LayerStackPro
 
   return (
     <group position={ZONE_ORIGINS.about}>
-      {/* Sleek dark anodised chamber floor (no expensive second-pass planar render) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.5, 0]} receiveShadow>
-        <circleGeometry args={[9, 64]} />
-        <meshPhysicalMaterial
-          color={isLight ? '#e2e8f0' : '#0a0f18'}
-          metalness={isLight ? 0.15 : 0.85}
-          roughness={isLight ? 0.72 : 0.34}
-          clearcoat={isLight ? 0.1 : 0.4}
-          clearcoatRoughness={0.25}
-        />
-      </mesh>
+      {/* Sleek circular chamber floor (shifts right under the Core on Hero) */}
+      <group ref={floorGroupRef}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.5, 0]} receiveShadow>
+          <circleGeometry args={[6.8, 64]} />
+          <meshPhysicalMaterial
+            color={isLight ? '#94a3b8' : '#0a0f18'}
+            metalness={isLight ? 0.3 : 0.85}
+            roughness={isLight ? 0.58 : 0.34}
+            clearcoat={isLight ? 0.15 : 0.4}
+            clearcoatRoughness={0.25}
+          />
+        </mesh>
 
-      {/* Architectural frame ring surrounding the chamber */}
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -2.48, 0]}>
-        <ringGeometry args={[3.4, 3.45, 64]} />
-        <meshBasicMaterial color="#3d7bff" transparent opacity={0.35} />
-      </mesh>
+        {/* Architectural frame ring surrounding the chamber */}
+        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -2.48, 0]}>
+          <ringGeometry args={[3.4, 3.45, 64]} />
+          <meshBasicMaterial color={isLight ? '#1d4ed8' : '#3d7bff'} transparent opacity={isLight ? 0.55 : 0.35} />
+        </mesh>
+      </group>
 
       {/* Vertical connecting blue signal spine */}
       <mesh ref={signalLineRef}>

@@ -56,9 +56,9 @@ export default function Antenna({ reducedMotion, theme }: AntennaProps) {
         <mesh>
           <latheGeometry args={[dishPoints, 48]} />
           <meshPhysicalMaterial
-            color={isLight ? '#cbd5e1' : '#151b26'}
-            metalness={isLight ? 0.25 : 0.9}
-            roughness={isLight ? 0.55 : 0.32}
+            color={isLight ? '#64748b' : '#151b26'}
+            metalness={isLight ? 0.42 : 0.9}
+            roughness={isLight ? 0.45 : 0.32}
             clearcoat={0.35}
             side={THREE.DoubleSide}
           />
@@ -108,9 +108,9 @@ export default function Antenna({ reducedMotion, theme }: AntennaProps) {
           <mesh>
             <cylinderGeometry args={[0.025, 0.06, h!, 6]} />
             <meshPhysicalMaterial
-              color={isLight ? '#94a3b8' : '#1b212b'}
-              metalness={isLight ? 0.2 : 0.9}
-              roughness={isLight ? 0.6 : 0.35}
+              color={isLight ? '#475569' : '#1b212b'}
+              metalness={isLight ? 0.4 : 0.9}
+              roughness={isLight ? 0.5 : 0.35}
             />
           </mesh>
           <mesh position={[0, h! / 2, 0]}>

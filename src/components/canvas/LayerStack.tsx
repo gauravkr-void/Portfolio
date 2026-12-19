@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { RoundedBox, Text } from '@react-three/drei';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ZONE_ORIGINS } from '@/lib/rail';
 import type { QualityTier } from '@/lib/quality';
@@ -17,7 +17,6 @@ interface LayerStackProps {
 
 export default function LayerStack({ tier, reducedMotion, theme }: LayerStackProps) {
   const isLight = theme === 'light';
-  const { size } = useThree();
   const floorGroupRef = useRef<THREE.Group>(null);
   const slabRefs = useRef<(THREE.Group | null)[]>([]);
   const signalLineRef = useRef<THREE.Mesh>(null);
@@ -30,18 +29,13 @@ export default function LayerStack({ tier, reducedMotion, theme }: LayerStackPro
     const dt = Math.min(delta, 0.05);
     const p = liveMotion.smoothProgress;
 
-    // Shift the blue circular chamber plate RIGHT underneath the Core during Hero,
-    // easing back to center as the camera enters About.
+    // Keep the Observation Chamber floor hidden during Hero so no stray blue plate
+    // sits off-center behind GAURAV; fade/scale it in smoothly as we enter About.
     if (floorGroupRef.current) {
-      const desktopRightOffset =
-        size.width >= 1200 ? 6.2 : size.width >= 900 ? 4.8 : size.width >= 768 ? 3.2 : 0;
-      const targetX =
-        desktopRightOffset * Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.06, 0.22));
-      floorGroupRef.current.position.x = THREE.MathUtils.lerp(
-        floorGroupRef.current.position.x,
-        targetX,
-        1 - Math.exp(-5 * dt)
-      );
+      const reveal = THREE.MathUtils.smoothstep(p, 0.1, 0.2);
+      floorGroupRef.current.visible = reveal > 0.02;
+      floorGroupRef.current.scale.setScalar(Math.max(0.01, reveal));
+      floorGroupRef.current.position.x = 0;
     }
 
     // Explode smoothly inside About (0.19 -> 0.37)

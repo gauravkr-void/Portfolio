@@ -153,7 +153,7 @@ export default function Menu({ onQualityChange }: MenuProps) {
                     className={`group flex items-center gap-4 border p-3.5 text-left transition ${
                       isActive
                         ? 'border-signal bg-signal/10'
-                        : 'border-metal-700/80 bg-ink/70 hover:border-silver-300/60'
+                        : 'border-metal-700 bg-ink hover:border-silver-300'
                     }`}
                   >
                     <ChapterPreviewThumb id={item.id} />

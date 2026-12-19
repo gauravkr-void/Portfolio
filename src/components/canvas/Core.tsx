@@ -243,6 +243,26 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
           blending={THREE.AdditiveBlending}
         />
       </mesh>
+
+      {/* Crisp blue pedestal plate locked directly underneath the Core */}
+      <group position={[0, -2.55, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[3.1, 64]} />
+          <meshBasicMaterial
+            color={isLight ? '#2563eb' : '#123a8c'}
+            transparent
+            opacity={isLight ? 0.28 : 0.42}
+          />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+          <ringGeometry args={[3.04, 3.12, 64]} />
+          <meshBasicMaterial
+            color={isLight ? '#1d4ed8' : '#3d7bff'}
+            transparent
+            opacity={isLight ? 0.65 : 0.6}
+          />
+        </mesh>
+      </group>
     </group>
   );
 }

@@ -22,8 +22,8 @@ export default function ProjectCard({
     <article
       className={`hud-frame flex h-full flex-col p-6 sm:p-7 transition duration-300 ${
         active
-          ? 'border-signal/60 shadow-[0_0_24px_rgba(61,123,255,0.12)]'
-          : 'opacity-90 hover:opacity-100'
+          ? 'border-signal shadow-[0_0_24px_rgba(61,123,255,0.14)]'
+          : 'hover:border-metal-500'
       }`}
     >
       {/* Fixed-height top meta row keeps all sibling card titles aligned */}

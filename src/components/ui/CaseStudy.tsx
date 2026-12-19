@@ -128,15 +128,15 @@ export function CaseStudyContent({ project, onClose, onNavigate }: CaseStudyView
 
       {/* Problem & Approach */}
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="border border-metal-700 bg-ink/70 p-5">
+        <div className="border border-metal-700 bg-ink p-5">
           <h3 className="hud-label text-silver-300">PROBLEM</h3>
-          <p className="mt-2 text-sm leading-relaxed text-silver-100/85">
+          <p className="mt-2 text-sm leading-relaxed text-silver-100">
             {project.problem}
           </p>
         </div>
-        <div className="border border-metal-700 bg-ink/70 p-5">
+        <div className="border border-metal-700 bg-ink p-5">
           <h3 className="hud-label text-silver-300">APPROACH</h3>
-          <p className="mt-2 text-sm leading-relaxed text-silver-100/85">
+          <p className="mt-2 text-sm leading-relaxed text-silver-100">
             {project.approach}
           </p>
         </div>
@@ -152,7 +152,7 @@ export function CaseStudyContent({ project, onClose, onNavigate }: CaseStudyView
       <div className="grid gap-6 md:grid-cols-12">
         <div className="md:col-span-7">
           <h3 className="mb-3 hud-label text-silver-300">KEY FEATURES</h3>
-          <ul className="space-y-2.5 text-sm leading-relaxed text-silver-100/90">
+          <ul className="space-y-2.5 text-sm leading-relaxed text-silver-100">
             {project.features.map((feat, i) => (
               <li key={i} className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true" />
@@ -161,9 +161,9 @@ export function CaseStudyContent({ project, onClose, onNavigate }: CaseStudyView
             ))}
           </ul>
         </div>
-        <div className="border border-metal-700 bg-ink/70 p-5 md:col-span-5">
+        <div className="border border-metal-700 bg-ink p-5 md:col-span-5">
           <h3 className="hud-label text-silver-300">CHALLENGES &amp; LEARNINGS</h3>
-          <p className="mt-2 text-sm leading-relaxed text-silver-100/85">
+          <p className="mt-2 text-sm leading-relaxed text-silver-100">
             {project.challenges}
           </p>
         </div>

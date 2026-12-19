@@ -77,7 +77,7 @@ export default function Hud() {
             className="group flex items-center gap-2.5 text-left"
             aria-label="Return to top"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center border border-metal-500/80 bg-ink/80 font-mono text-[10px] font-semibold tracking-wider text-pure transition group-hover:border-signal">
+            <span className="inline-flex h-7 w-7 items-center justify-center border border-metal-500 bg-ink font-mono text-[10px] font-semibold tracking-wider text-pure transition group-hover:border-signal">
               {profile.monogram}
             </span>
             <span className="hidden hud-label text-pure sm:inline">

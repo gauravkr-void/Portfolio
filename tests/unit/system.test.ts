@@ -60,19 +60,19 @@ describe('quality tier & runtime governor', () => {
     expect(tierFromGpuResult(3, false)).toBe('high');
   });
 
-  it('steps tiers down/up cleanly within ceiling', () => {
+  it('steps tiers down/up cleanly while keeping auto mode in WebGL', () => {
     expect(stepTierDown('high')).toBe('medium');
-    expect(stepTierDown('low')).toBe('lite');
+    expect(stepTierDown('low')).toBe('low');
     expect(stepTierUp('low', 'medium')).toBe('medium');
     expect(stepTierUp('medium', 'medium')).toBe('medium');
   });
 
-  it('downgrades after sustained >20ms frames and upgrades after headroom', () => {
+  it('downgrades after sustained >38ms frames and upgrades after headroom', () => {
     const down = evaluateFrameGovernor({
       currentTier: 'high',
       maxAutoTier: 'high',
-      avgFrameMs: 26,
-      overBudgetMs: 2200,
+      avgFrameMs: 42,
+      overBudgetMs: 3600,
       underBudgetMs: 0,
       msSinceLastChange: 5000,
     });

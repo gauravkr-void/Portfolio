@@ -81,7 +81,8 @@ export function tierFromGpuResult(gpuTier: number, isMobile: boolean): QualityTi
 export function stepTierDown(tier: QualityTier): QualityTier {
   if (tier === 'high') return 'medium';
   if (tier === 'medium') return 'low';
-  return 'lite';
+  // Never auto-downgrade past 'low' into 'lite' so the 3D animations never vanish unexpectedly.
+  return tier;
 }
 
 export function stepTierUp(tier: QualityTier, maxTier: QualityTier = 'high'): QualityTier {
@@ -120,11 +121,12 @@ export function evaluateFrameGovernor(params: {
     msSinceLastChange,
   } = params;
 
-  if (currentTier === 'lite') {
+  if (currentTier === 'lite' || currentTier === 'low') {
     return { nextTier: currentTier, changed: false, reason: 'none' };
   }
 
-  if (avgFrameMs > 20 && overBudgetMs >= 2000) {
+  // Only downgrade from high/medium if genuinely sluggish (< ~26 FPS for >= 3.5s).
+  if (avgFrameMs > 38 && overBudgetMs >= 3500) {
     const next = stepTierDown(currentTier);
     if (next !== currentTier) {
       return { nextTier: next, changed: true, reason: 'downgrade' };

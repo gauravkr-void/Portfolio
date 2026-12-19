@@ -1,8 +1,7 @@
 'use client';
 
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Preload, useProgress } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   evaluateFrameGovernor,
@@ -20,30 +19,6 @@ import SkillsUniverse from './SkillsUniverse';
 import Hangar from './Hangar';
 import Journey from './Journey';
 import Antenna from './Antenna';
-
-function BootProgressBridge() {
-  const { progress } = useProgress();
-  const { gl, scene, camera } = useThree();
-  const compiledRef = useRef(false);
-  const setBootProgress = useSystemStore((s) => s.setBootProgress);
-
-  useEffect(() => {
-    setBootProgress(Math.max(progress, 80));
-  }, [progress, setBootProgress]);
-
-  useEffect(() => {
-    if (compiledRef.current) return;
-    compiledRef.current = true;
-    try {
-      gl.compile(scene, camera);
-      setBootProgress(100);
-    } catch {
-      setBootProgress(100);
-    }
-  }, [camera, gl, scene, setBootProgress]);
-
-  return null;
-}
 
 function FrameGovernor() {
   const qualityPreference = useSystemStore((s) => s.qualityPreference);
@@ -124,12 +99,11 @@ export default function Experience({ tier, reducedMotion }: ExperienceProps) {
       className="pointer-events-auto fixed inset-0 z-0 h-[100svh] w-full"
     >
       <Canvas
-        shadows={spec.shadowMapSize > 0}
         dpr={spec.dpr}
         frameloop={tabVisible ? 'always' : 'demand'}
         camera={{ position: [0, 0.6, 14], fov: 45, near: 0.1, far: 260 }}
         gl={{
-          antialias: true,
+          antialias: tier !== 'low',
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.05,
@@ -147,7 +121,6 @@ export default function Experience({ tier, reducedMotion }: ExperienceProps) {
           <SceneEnvironment tier={tier} theme={theme} />
           <CameraRig reducedMotion={reducedMotion} />
           <FrameGovernor />
-          <BootProgressBridge />
 
           <Core reducedMotion={reducedMotion} theme={theme} />
           <Particles count={spec.particleCount} reducedMotion={reducedMotion} />
@@ -158,7 +131,6 @@ export default function Experience({ tier, reducedMotion }: ExperienceProps) {
           <Antenna reducedMotion={reducedMotion} theme={theme} />
 
           <Effects tier={tier} />
-          <Preload all />
         </Suspense>
       </Canvas>
     </div>

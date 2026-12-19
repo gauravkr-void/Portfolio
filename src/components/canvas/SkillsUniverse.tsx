@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useRef } from 'react';
-import { Text } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ZONE_ORIGINS } from '@/lib/rail';
@@ -129,50 +128,27 @@ export default function SkillsUniverse({ reducedMotion, theme }: SkillsUniverseP
                       setSelectedSkillId(selectedSkillId === skill.id ? null : skill.id);
                     }}
                   >
-                    <octahedronGeometry args={[0.24, 0]} />
+                    <octahedronGeometry args={[0.26, 0]} />
                     <meshPhysicalMaterial
                       color={
                         isSelected
                           ? '#2563eb'
                           : isLight
                           ? isIsolated
-                            ? '#94a3b8'
-                            : '#cbd5e1'
+                            ? '#64748b'
+                            : '#94a3b8'
                           : isIsolated
                           ? '#2b3648'
                           : '#11151c'
                       }
                       emissive={isSelected ? '#3d7bff' : '#000000'}
                       emissiveIntensity={isSelected ? 0.7 : 0}
-                      metalness={isLight ? 0.2 : 0.85}
-                      roughness={isLight ? 0.55 : 0.28}
+                      metalness={isLight ? 0.35 : 0.85}
+                      roughness={isLight ? 0.45 : 0.28}
                       transparent
-                      opacity={isIsolated ? 0.88 : 0.28}
+                      opacity={isIsolated ? 0.92 : 0.28}
                     />
                   </mesh>
-
-                  <Text
-                    position={[0, 0.42, 0]}
-                    fontSize={isSelected ? 0.24 : 0.19}
-                    letterSpacing={0.08}
-                    color={
-                      isLight
-                        ? isSelected
-                          ? '#1d4ed8'
-                          : isIsolated
-                          ? '#475569'
-                          : '#94a3b8'
-                        : isSelected
-                        ? '#f5f8fc'
-                        : isIsolated
-                        ? '#dce3ec'
-                        : '#4b5563'
-                    }
-                    anchorX="center"
-                    anchorY="bottom"
-                  >
-                    {skill.name.toUpperCase()}
-                  </Text>
                 </group>
               );
             })}

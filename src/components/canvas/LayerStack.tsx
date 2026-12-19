@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { RoundedBox, Text } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ZONE_ORIGINS } from '@/lib/rail';
@@ -151,19 +151,6 @@ export default function LayerStack({ tier, reducedMotion, theme }: LayerStackPro
                 toneMapped={!isActive}
               />
             </mesh>
-
-            {/* Label rendered via Drei Text (troika SDF) */}
-            <Text
-              position={[1.05, 0.095, 0.65]}
-              rotation={[-Math.PI / 2, 0, 0]}
-              fontSize={0.14}
-              letterSpacing={0.16}
-              color={isActive ? (isLight ? '#0f172a' : '#f5f8fc') : isLight ? '#334155' : '#aeb8c6'}
-              anchorX="right"
-              anchorY="middle"
-            >
-              {layer.label}
-            </Text>
           </group>
         );
       })}

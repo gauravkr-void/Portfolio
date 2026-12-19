@@ -84,8 +84,8 @@ export default function SceneEnvironment({ tier, theme }: SceneEnvironmentProps)
       <pointLight position={[0, 10, -70]} intensity={20} distance={50} color="#6b9bff" />
       <pointLight position={[0, 8, -148]} intensity={30} distance={48} color="#3d7bff" />
 
-      {/* Procedural Lightformer environment rig — zero external HDRI downloads */}
-      <DreiEnvironment resolution={tier === 'high' ? 256 : 128} frames={1}>
+      {/* Lightweight procedural Lightformer environment rig — fast startup */}
+      <DreiEnvironment resolution={64} frames={1}>
         <Lightformer
           form="rect"
           intensity={2.2}

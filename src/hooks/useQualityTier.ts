@@ -1,16 +1,33 @@
 'use client';
 
 import { useEffect } from 'react';
-import { getGPUTier } from 'detect-gpu';
 import {
   detectWebGL2Support,
   loadSavedQualityPreference,
   prefersSaveData,
   saveQualityPreference,
-  tierFromGpuResult,
   type QualityPreference,
+  type QualityTier,
 } from '@/lib/quality';
 import { useSystemStore } from '@/lib/store';
+
+/**
+ * Instant, zero-network GPU quality heuristic (replaces external CDN fetches
+ * that slowed down initial page open).
+ */
+function detectLocalQualityTier(): QualityTier {
+  if (typeof window === 'undefined') return 'medium';
+  const isMobile = window.innerWidth < 768;
+  if (isMobile) return 'low';
+
+  const cores = navigator.hardwareConcurrency || 4;
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const memoryGb = nav.deviceMemory ?? 4;
+
+  if (cores <= 2 || memoryGb <= 2) return 'low';
+  if (cores >= 8 && memoryGb >= 8) return 'medium';
+  return 'medium';
+}
 
 export function useQualityTier() {
   const qualityTier = useSystemStore((s) => s.qualityTier);
@@ -23,7 +40,6 @@ export function useQualityTier() {
   const setWebglSupported = useSystemStore((s) => s.setWebglSupported);
 
   useEffect(() => {
-    let cancelled = false;
     const savedPref = loadSavedQualityPreference();
     setQualityPreference(savedPref);
 
@@ -33,41 +49,23 @@ export function useQualityTier() {
     if (!hasWebGL2) {
       setMaxAutoTier('lite');
       setQualityTier('lite');
-      return undefined;
+      return;
     }
 
     if (savedPref !== 'auto') {
       setQualityTier(savedPref);
-      return undefined;
+      return;
     }
 
     if (reducedMotion || prefersSaveData()) {
       setMaxAutoTier('lite');
       setQualityTier('lite');
-      return undefined;
+      return;
     }
 
-    const isMobile = window.innerWidth < 768;
-    getGPUTier({
-      mobileTiers: [0, 15, 30, 60],
-      desktopTiers: [0, 15, 30, 60],
-    })
-      .then((result) => {
-        if (cancelled) return;
-        const detected = tierFromGpuResult(result.tier, isMobile);
-        setMaxAutoTier(detected);
-        setQualityTier(detected);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        const fallback = isMobile ? 'low' : 'medium';
-        setMaxAutoTier(fallback);
-        setQualityTier(fallback);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    const detected = detectLocalQualityTier();
+    setMaxAutoTier(detected);
+    setQualityTier(detected);
   }, [reducedMotion, setMaxAutoTier, setQualityPreference, setQualityTier, setWebglSupported]);
 
   const updatePreference = (pref: QualityPreference) => {
@@ -84,8 +82,7 @@ export function useQualityTier() {
       return;
     }
 
-    const fallback = window.innerWidth < 768 ? 'low' : 'medium';
-    setQualityTier(fallback);
+    setQualityTier(detectLocalQualityTier());
   };
 
   return {

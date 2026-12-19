@@ -24,7 +24,7 @@ export const QUALITY_SPECS: Record<QualityTier, QualitySpec> = {
   low: {
     tier: 'low',
     dpr: [1, 1],
-    particleCount: 120,
+    particleCount: 90,
     postprocessing: 'none',
     reflections: 'gradient',
     shadowMapSize: 0,
@@ -32,8 +32,8 @@ export const QUALITY_SPECS: Record<QualityTier, QualitySpec> = {
   },
   medium: {
     tier: 'medium',
-    dpr: [1, 1.35],
-    particleCount: 280,
+    dpr: [1, 1.25],
+    particleCount: 180,
     postprocessing: 'none',
     reflections: 'gradient',
     shadowMapSize: 0,
@@ -42,11 +42,11 @@ export const QUALITY_SPECS: Record<QualityTier, QualitySpec> = {
   high: {
     tier: 'high',
     dpr: [1, 1.5],
-    particleCount: 520,
-    postprocessing: 'full',
-    reflections: 'full',
-    shadowMapSize: 1024,
-    glassMode: 'transmission',
+    particleCount: 320,
+    postprocessing: 'none',
+    reflections: 'gradient',
+    shadowMapSize: 0,
+    glassMode: 'fresnel',
   },
 };
 

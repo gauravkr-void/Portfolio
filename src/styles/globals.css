@@ -44,6 +44,13 @@
   }
 }
 
+/* Readable placeholder badge that adapts cleanly in both Night & Day mode */
+.badge-placeholder {
+  background: var(--badge-warn-bg);
+  border: 1px solid var(--badge-warn-border);
+  color: var(--badge-warn-text);
+}
+
 /* Signature hairline frame — high opacity so 3D lines never reduce text readability */
 .hud-frame {
   position: relative;

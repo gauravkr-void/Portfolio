@@ -149,13 +149,13 @@ export default function Experience({ tier, reducedMotion }: ExperienceProps) {
           <FrameGovernor />
           <BootProgressBridge />
 
-          <Core reducedMotion={reducedMotion} />
+          <Core reducedMotion={reducedMotion} theme={theme} />
           <Particles count={spec.particleCount} reducedMotion={reducedMotion} />
-          <LayerStack tier={tier} reducedMotion={reducedMotion} />
-          <SkillsUniverse reducedMotion={reducedMotion} />
-          <Hangar reducedMotion={reducedMotion} />
-          <Journey />
-          <Antenna reducedMotion={reducedMotion} />
+          <LayerStack tier={tier} reducedMotion={reducedMotion} theme={theme} />
+          <SkillsUniverse reducedMotion={reducedMotion} theme={theme} />
+          <Hangar reducedMotion={reducedMotion} theme={theme} />
+          <Journey theme={theme} />
+          <Antenna reducedMotion={reducedMotion} theme={theme} />
 
           <Effects tier={tier} />
           <Preload all />

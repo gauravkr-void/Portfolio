@@ -7,13 +7,15 @@ import { ZONE_ORIGINS } from '@/lib/rail';
 
 interface AntennaProps {
   reducedMotion: boolean;
+  theme: 'dark' | 'light';
 }
 
 /**
  * Chapter 06: "SIGNAL" — procedural parabolic dish (LatheGeometry),
  * metallic mast cluster, subtle aurora glow, and expanding 3s ring pulses.
  */
-export default function Antenna({ reducedMotion }: AntennaProps) {
+export default function Antenna({ reducedMotion, theme }: AntennaProps) {
+  const isLight = theme === 'light';
   const pulse1Ref = useRef<THREE.Mesh>(null);
   const pulse2Ref = useRef<THREE.Mesh>(null);
 
@@ -54,9 +56,9 @@ export default function Antenna({ reducedMotion }: AntennaProps) {
         <mesh>
           <latheGeometry args={[dishPoints, 48]} />
           <meshPhysicalMaterial
-            color="#151b26"
-            metalness={0.9}
-            roughness={0.32}
+            color={isLight ? '#cbd5e1' : '#151b26'}
+            metalness={isLight ? 0.25 : 0.9}
+            roughness={isLight ? 0.55 : 0.32}
             clearcoat={0.35}
             side={THREE.DoubleSide}
           />
@@ -105,7 +107,11 @@ export default function Antenna({ reducedMotion }: AntennaProps) {
         <group key={idx} position={[x!, y!, z!]}>
           <mesh>
             <cylinderGeometry args={[0.025, 0.06, h!, 6]} />
-            <meshPhysicalMaterial color="#1b212b" metalness={0.9} roughness={0.35} />
+            <meshPhysicalMaterial
+              color={isLight ? '#94a3b8' : '#1b212b'}
+              metalness={isLight ? 0.2 : 0.9}
+              roughness={isLight ? 0.6 : 0.35}
+            />
           </mesh>
           <mesh position={[0, h! / 2, 0]}>
             <sphereGeometry args={[0.07, 10, 10]} />

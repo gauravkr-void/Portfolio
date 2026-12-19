@@ -10,9 +10,11 @@ import { useSystemStore } from '@/lib/store';
 
 interface SkillsUniverseProps {
   reducedMotion: boolean;
+  theme: 'dark' | 'light';
 }
 
-export default function SkillsUniverse({ reducedMotion }: SkillsUniverseProps) {
+export default function SkillsUniverse({ reducedMotion, theme }: SkillsUniverseProps) {
+  const isLight = theme === 'light';
   const shellRefs = useRef<(THREE.Group | null)[]>([]);
   const skillFilter = useSystemStore((s) => s.skillFilter);
   const selectedSkillId = useSystemStore((s) => s.selectedSkillId);
@@ -57,9 +59,9 @@ export default function SkillsUniverse({ reducedMotion }: SkillsUniverseProps) {
       <mesh>
         <octahedronGeometry args={[0.75, 0]} />
         <meshPhysicalMaterial
-          color="#1b212b"
-          metalness={0.92}
-          roughness={0.28}
+          color={isLight ? '#cbd5e1' : '#1b212b'}
+          metalness={isLight ? 0.25 : 0.92}
+          roughness={isLight ? 0.55 : 0.28}
           clearcoat={0.3}
         />
       </mesh>
@@ -129,13 +131,23 @@ export default function SkillsUniverse({ reducedMotion }: SkillsUniverseProps) {
                   >
                     <octahedronGeometry args={[0.24, 0]} />
                     <meshPhysicalMaterial
-                      color={isSelected ? '#3d7bff' : isIsolated ? '#2b3648' : '#11151c'}
+                      color={
+                        isSelected
+                          ? '#2563eb'
+                          : isLight
+                          ? isIsolated
+                            ? '#94a3b8'
+                            : '#cbd5e1'
+                          : isIsolated
+                          ? '#2b3648'
+                          : '#11151c'
+                      }
                       emissive={isSelected ? '#3d7bff' : '#000000'}
-                      emissiveIntensity={isSelected ? 0.8 : 0}
-                      metalness={0.85}
-                      roughness={0.28}
+                      emissiveIntensity={isSelected ? 0.7 : 0}
+                      metalness={isLight ? 0.2 : 0.85}
+                      roughness={isLight ? 0.55 : 0.28}
                       transparent
-                      opacity={isIsolated ? 1 : 0.3}
+                      opacity={isIsolated ? 0.88 : 0.28}
                     />
                   </mesh>
 
@@ -143,7 +155,19 @@ export default function SkillsUniverse({ reducedMotion }: SkillsUniverseProps) {
                     position={[0, 0.42, 0]}
                     fontSize={isSelected ? 0.24 : 0.19}
                     letterSpacing={0.08}
-                    color={isSelected ? '#f5f8fc' : isIsolated ? '#dce3ec' : '#4b5563'}
+                    color={
+                      isLight
+                        ? isSelected
+                          ? '#1d4ed8'
+                          : isIsolated
+                          ? '#475569'
+                          : '#94a3b8'
+                        : isSelected
+                        ? '#f5f8fc'
+                        : isIsolated
+                        ? '#dce3ec'
+                        : '#4b5563'
+                    }
                     anchorX="center"
                     anchorY="bottom"
                   >

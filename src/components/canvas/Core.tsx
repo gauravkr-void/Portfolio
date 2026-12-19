@@ -7,6 +7,7 @@ import { liveMotion } from '@/lib/store';
 
 interface CoreProps {
   reducedMotion: boolean;
+  theme: 'dark' | 'light';
 }
 
 interface StrutTransform {
@@ -24,7 +25,8 @@ interface StrutTransform {
  * - Iris-open expansion when camera passes into the Observation Chamber (About)
  * - Single subtle pulse after 8s idle on Hero
  */
-export default function Core({ reducedMotion }: CoreProps) {
+export default function Core({ reducedMotion, theme }: CoreProps) {
+  const isLight = theme === 'light';
   const rootRef = useRef<THREE.Group>(null);
   const strutsRef = useRef<THREE.InstancedMesh>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
@@ -168,10 +170,10 @@ export default function Core({ reducedMotion }: CoreProps) {
       >
         <cylinderGeometry args={[0.022, 0.022, 1, 6]} />
         <meshPhysicalMaterial
-          color="#1b212b"
-          metalness={0.9}
-          roughness={0.32}
-          clearcoat={0.35}
+          color={isLight ? '#cbd5e1' : '#1b212b'}
+          metalness={isLight ? 0.35 : 0.9}
+          roughness={isLight ? 0.45 : 0.32}
+          clearcoat={isLight ? 0.15 : 0.35}
           clearcoatRoughness={0.28}
         />
       </instancedMesh>
@@ -191,24 +193,24 @@ export default function Core({ reducedMotion }: CoreProps) {
       <mesh ref={ring1Ref} rotation={[Math.PI / 3.1, 0.4, 0]}>
         <torusGeometry args={[2.2, 0.016, 12, 120]} />
         <meshPhysicalMaterial
-          color="#323b48"
-          metalness={0.9}
-          roughness={0.28}
+          color={isLight ? '#94a3b8' : '#323b48'}
+          metalness={isLight ? 0.3 : 0.9}
+          roughness={isLight ? 0.45 : 0.28}
           clearcoat={0.3}
         />
       </mesh>
 
       <mesh ref={ring2Ref} rotation={[-Math.PI / 4.2, Math.PI / 5, 0.2]}>
         <torusGeometry args={[2.9, 0.012, 12, 140]} />
-        <meshBasicMaterial color="#3d7bff" transparent opacity={0.55} />
+        <meshBasicMaterial color={isLight ? '#60a5fa' : '#3d7bff'} transparent opacity={isLight ? 0.42 : 0.55} />
       </mesh>
 
       <mesh ref={ring3Ref} rotation={[Math.PI / 2.2, -0.35, 0.6]}>
         <torusGeometry args={[3.6, 0.014, 12, 160]} />
         <meshPhysicalMaterial
-          color="#1b212b"
-          metalness={0.9}
-          roughness={0.36}
+          color={isLight ? '#cbd5e1' : '#1b212b'}
+          metalness={isLight ? 0.3 : 0.9}
+          roughness={isLight ? 0.5 : 0.36}
           clearcoat={0.25}
         />
       </mesh>

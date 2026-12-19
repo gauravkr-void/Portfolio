@@ -4,7 +4,8 @@ import { timeline } from '@/content/timeline';
 import { ZONE_ORIGINS } from '@/lib/rail';
 import { useSystemStore } from '@/lib/store';
 
-export default function Journey() {
+export default function Journey({ theme }: { theme: 'dark' | 'light' }) {
+  const isLight = theme === 'light';
   const activeTimelineIndex = useSystemStore((s) => s.activeTimelineIndex);
   const startZ = ZONE_ORIGINS.journeyStart.z;
   const endZ = ZONE_ORIGINS.journeyEnd.z;
@@ -47,11 +48,19 @@ export default function Journey() {
                 <mesh>
                   <torusGeometry args={[3.8, isActive ? 0.06 : 0.04, 12, 72]} />
                   <meshPhysicalMaterial
-                    color={isActive ? '#3d7bff' : '#1b212b'}
+                    color={
+                      isActive
+                        ? '#2563eb'
+                        : isLight
+                        ? '#cbd5e1'
+                        : '#1b212b'
+                    }
                     emissive={isActive ? '#3d7bff' : '#000000'}
-                    emissiveIntensity={isActive ? 0.85 : 0}
-                    metalness={0.88}
-                    roughness={0.3}
+                    emissiveIntensity={isActive ? 0.55 : 0}
+                    metalness={isLight ? 0.15 : 0.88}
+                    roughness={isLight ? 0.65 : 0.3}
+                    transparent={isLight}
+                    opacity={isLight ? (isActive ? 0.55 : 0.38) : 1}
                   />
                 </mesh>
                 <mesh>

@@ -12,9 +12,11 @@ import { profile } from '@/content/profile';
 interface LayerStackProps {
   tier: QualityTier;
   reducedMotion: boolean;
+  theme: 'dark' | 'light';
 }
 
-export default function LayerStack({ tier, reducedMotion }: LayerStackProps) {
+export default function LayerStack({ tier, reducedMotion, theme }: LayerStackProps) {
+  const isLight = theme === 'light';
   const slabRefs = useRef<(THREE.Group | null)[]>([]);
   const signalLineRef = useRef<THREE.Mesh>(null);
   const activeLayerId = useSystemStore((s) => s.activeLayerId);
@@ -56,10 +58,10 @@ export default function LayerStack({ tier, reducedMotion }: LayerStackProps) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.5, 0]} receiveShadow>
         <circleGeometry args={[9, 64]} />
         <meshPhysicalMaterial
-          color="#0a0f18"
-          metalness={0.85}
-          roughness={0.34}
-          clearcoat={0.4}
+          color={isLight ? '#e2e8f0' : '#0a0f18'}
+          metalness={isLight ? 0.15 : 0.85}
+          roughness={isLight ? 0.72 : 0.34}
+          clearcoat={isLight ? 0.1 : 0.4}
           clearcoatRoughness={0.25}
         />
       </mesh>
@@ -117,12 +119,12 @@ export default function LayerStack({ tier, reducedMotion }: LayerStackProps) {
                 />
               ) : (
                 <meshPhysicalMaterial
-                  color={isActive ? '#243c66' : '#151c27'}
-                  metalness={0.82}
-                  roughness={0.26}
-                  clearcoat={0.4}
+                  color={isActive ? '#3b82f6' : isLight ? '#cbd5e1' : '#151c27'}
+                  metalness={isLight ? 0.2 : 0.82}
+                  roughness={isLight ? 0.55 : 0.26}
+                  clearcoat={isLight ? 0.1 : 0.4}
                   transparent
-                  opacity={isActive ? 0.92 : 0.8}
+                  opacity={isActive ? 0.92 : 0.82}
                 />
               )}
             </RoundedBox>
@@ -144,7 +146,7 @@ export default function LayerStack({ tier, reducedMotion }: LayerStackProps) {
               rotation={[-Math.PI / 2, 0, 0]}
               fontSize={0.14}
               letterSpacing={0.16}
-              color={isActive ? '#f5f8fc' : '#aeb8c6'}
+              color={isActive ? (isLight ? '#0f172a' : '#f5f8fc') : isLight ? '#334155' : '#aeb8c6'}
               anchorX="right"
               anchorY="middle"
             >

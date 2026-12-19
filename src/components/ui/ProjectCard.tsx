@@ -33,7 +33,7 @@ export default function ProjectCard({
         </span>
         <div className="flex items-center gap-2">
           {project.placeholder && (isDevMode() || project.title.includes('SLOT')) ? (
-            <span className="border border-amber-400/60 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-200">
+            <span className="badge-placeholder px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider">
               Placeholder
             </span>
           ) : null}

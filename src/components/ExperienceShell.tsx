@@ -177,7 +177,7 @@ export default function ExperienceShell() {
       {/* Stronger global scrim so text always pops clearly over 3D geometry */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-void/65 via-void/30 to-void/80"
+        className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-void/70 via-void/35 to-void/80"
       />
 
       {/* Persistent HUD chrome */}
@@ -618,7 +618,7 @@ export default function ExperienceShell() {
                 <a
                   href={profile.resumePath}
                   download="Gaurav_Kumar_Resume.pdf"
-                  className="group flex min-h-[54px] items-center justify-between border border-signal/70 bg-signal/10 px-5 py-3.5 transition hover:bg-signal hover:text-void"
+                  className="group flex min-h-[54px] items-center justify-between border border-signal/70 bg-ink px-5 py-3.5 transition hover:bg-signal hover:text-void"
                 >
                   <span className="inline-flex items-center gap-3 hud-label text-pure group-hover:text-void">
                     <Download className="h-4 w-4" aria-hidden="true" />

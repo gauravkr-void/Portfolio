@@ -11,6 +11,7 @@ interface ProjectModuleProps {
   position: [number, number, number];
   focused: boolean;
   reducedMotion: boolean;
+  theme: 'dark' | 'light';
   onSelect: (slug: string) => void;
 }
 
@@ -25,8 +26,10 @@ export default function ProjectModule({
   position,
   focused,
   reducedMotion,
+  theme,
   onSelect,
 }: ProjectModuleProps) {
+  const isLight = theme === 'light';
   const groupRef = useRef<THREE.Group>(null);
   const sculptureRef = useRef<THREE.Group>(null);
 
@@ -46,8 +49,14 @@ export default function ProjectModule({
     }
   });
 
-  const accentColor = focused ? '#3d7bff' : '#323b48';
-  const metalColor = focused ? '#242f40' : '#11151c';
+  const accentColor = focused ? (isLight ? '#2563eb' : '#3d7bff') : isLight ? '#94a3b8' : '#323b48';
+  const metalColor = isLight
+    ? focused
+      ? '#94a3b8'
+      : '#cbd5e1'
+    : focused
+    ? '#242f40'
+    : '#11151c';
 
   return (
     <group
@@ -69,9 +78,9 @@ export default function ProjectModule({
       <mesh position={[0, -1.75, 0]} receiveShadow>
         <cylinderGeometry args={[2.1, 2.35, 0.3, 6]} />
         <meshPhysicalMaterial
-          color="#11151c"
-          metalness={0.88}
-          roughness={0.35}
+          color={isLight ? '#cbd5e1' : '#11151c'}
+          metalness={isLight ? 0.2 : 0.88}
+          roughness={isLight ? 0.68 : 0.35}
         />
       </mesh>
       <mesh position={[0, -1.59, 0]} rotation={[Math.PI / 2, 0, 0]}>

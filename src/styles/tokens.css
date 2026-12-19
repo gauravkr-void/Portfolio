@@ -2,6 +2,9 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
+  --font-inter-tight: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --void: #020306;
   --void-rgb: 2, 3, 6;
   --ink: #080c14;

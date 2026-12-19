@@ -1,32 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { siteConfig } from '@/content/site';
 import { profile } from '@/content/profile';
 import { socials } from '@/content/socials';
 import { getSiteUrl } from '@/lib/env';
 import ReducedMotionGate from '@/components/a11y/ReducedMotionGate';
 import '@/styles/globals.css';
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  variable: '--font-inter-tight',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
 
 const siteUrl = getSiteUrl();
 
@@ -94,13 +72,14 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${interTight.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('gk-system-theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}})();`,

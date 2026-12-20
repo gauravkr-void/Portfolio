@@ -83,7 +83,7 @@ export default function Timeline({ entries }: TimelineProps) {
         </div>
 
         <ol
-          className="flex flex-1 flex-col gap-3"
+          className="flex flex-1 flex-col justify-between gap-3"
           aria-label="Certifications and experience"
         >
           {certAndExpEntries.map((entry) => {
@@ -94,7 +94,7 @@ export default function Timeline({ entries }: TimelineProps) {
             return (
               <li
                 key={entry.id}
-                className={`hud-frame transition ${
+                className={`hud-frame flex flex-1 flex-col justify-center transition ${
                   isExpanded ? 'border-signal/60' : ''
                 }`}
               >
@@ -103,7 +103,7 @@ export default function Timeline({ entries }: TimelineProps) {
                   onClick={() => setExpandedId(isExpanded ? null : entry.id)}
                   aria-expanded={isExpanded}
                   aria-controls={panelId}
-                  className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left sm:px-5"
+                  className="flex min-h-[64px] w-full flex-1 items-center justify-between gap-3 px-4 py-3.5 text-left sm:px-5"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 hud-label text-[10px]">

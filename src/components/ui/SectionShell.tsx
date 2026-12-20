@@ -25,13 +25,13 @@ export default function SectionShell({
     <section
       id={id}
       aria-labelledby={labelId}
-      className={`relative flex min-h-[100svh] w-full flex-col justify-center px-5 pb-20 pt-28 sm:px-8 lg:px-14 ${className}`}
+      className={`relative flex min-h-[100svh] w-full flex-col justify-center px-5 pb-16 pt-24 sm:px-8 lg:px-14 ${className}`}
     >
       <div
         className={`mx-auto w-full max-w-shell ${align === 'center' ? 'text-center' : ''}`}
       >
         <div
-          className={`mb-4 inline-flex items-center gap-3 hud-label text-silver-300 ${
+          className={`mb-2.5 inline-flex items-center gap-3 hud-label text-silver-300 ${
             align === 'center' ? 'justify-center' : ''
           }`}
         >
@@ -44,7 +44,7 @@ export default function SectionShell({
           {title}
         </h2>
 
-        <div className="mt-9">{children}</div>
+        <div className="mt-6">{children}</div>
       </div>
     </section>
   );

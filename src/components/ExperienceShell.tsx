@@ -265,13 +265,13 @@ export default function ExperienceShell() {
           eyebrow="About · Observation Chamber"
           title={profile.aboutHeading}
         >
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-            <div className="flex h-full flex-col gap-6 lg:col-span-6">
-              <div className="hud-frame flex flex-1 flex-col justify-center space-y-5 p-7 sm:p-9">
+          <div className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+            <div className="flex h-full flex-col gap-4 lg:col-span-6">
+              <div className="hud-frame flex flex-1 flex-col justify-center space-y-3.5 p-5 sm:p-6">
                 {profile.aboutParagraphs.map((paragraph, idx) => (
                   <p
                     key={idx}
-                    className="text-base leading-[1.72] text-silver-100/95 sm:text-[18px]"
+                    className="text-sm leading-relaxed text-silver-100 sm:text-[1rem]"
                   >
                     {paragraph}
                   </p>
@@ -279,11 +279,11 @@ export default function ExperienceShell() {
               </div>
 
               {/* Architecture layer interactive buttons (mirrors 3D Layer Stack) */}
-              <div className="hud-frame p-6 sm:p-7">
+              <div className="hud-frame p-4 sm:p-5">
                 <p className="hud-label text-xs text-silver-300">
                   SYSTEM LAYER STACK (SELECT TO INSPECT)
                 </p>
-                <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {profile.layerDefinitions.map((layer) => {
                     const active = activeLayerId === layer.id;
                     return (
@@ -292,7 +292,7 @@ export default function ExperienceShell() {
                         type="button"
                         onClick={() => setActiveLayerId(active ? null : layer.id)}
                         aria-pressed={active}
-                        className={`min-h-[48px] border px-3 py-2.5 hud-label text-xs transition ${
+                        className={`min-h-[40px] border px-2.5 py-2 hud-label text-xs transition ${
                           active
                             ? 'border-signal bg-signal/15 text-pure'
                             : 'border-metal-700 bg-void/70 text-silver-300 hover:border-silver-300'
@@ -304,7 +304,7 @@ export default function ExperienceShell() {
                   })}
                 </div>
                 {activeLayer ? (
-                  <p className="mt-4 border-t border-metal-700 pt-4 text-[15px] leading-relaxed text-silver-100/95">
+                  <p className="mt-3 border-t border-metal-700 pt-3 text-sm leading-relaxed text-silver-100">
                     <strong className="font-mono text-signal-soft">{activeLayer.label}:</strong>{' '}
                     {activeLayer.definition}
                   </p>
@@ -314,10 +314,10 @@ export default function ExperienceShell() {
 
             {/* Right column: Portrait & monospace physical spec table */}
             <div className="lg:col-span-6">
-              <div className="hud-frame flex h-full flex-col justify-between p-7 sm:p-9">
+              <div className="hud-frame flex h-full flex-col justify-between p-5 sm:p-6">
                 {profile.photoPath ? (
-                  <div className="mb-7 flex flex-col gap-5 border-b border-metal-700 pb-7 sm:flex-row sm:items-center sm:gap-6">
-                    <div className="h-32 w-32 shrink-0 overflow-hidden border border-metal-500/90 bg-ink ring-1 ring-signal/25 sm:h-36 sm:w-36">
+                  <div className="mb-4 flex flex-col gap-4 border-b border-metal-700 pb-4 sm:flex-row sm:items-center sm:gap-5">
+                    <div className="h-24 w-24 shrink-0 overflow-hidden border border-metal-500/90 bg-ink ring-1 ring-signal/25 sm:h-28 sm:w-28">
                       <img
                         src={profile.photoPath}
                         alt={`Portrait of ${profile.fullName}`}
@@ -325,13 +325,13 @@ export default function ExperienceShell() {
                       />
                     </div>
                     <div>
-                      <p className="font-display text-3xl font-semibold uppercase tracking-wide text-pure sm:text-[34px]">
+                      <p className="font-display text-xl font-semibold uppercase tracking-wide text-pure sm:text-2xl">
                         {profile.fullName}
                       </p>
-                      <p className="mt-1.5 hud-label text-xs text-signal-soft sm:text-sm">
+                      <p className="mt-1 hud-label text-xs text-signal-soft">
                         B.TECH CSE · 2024 – 2028
                       </p>
-                      <p className="mt-2 text-[15px] text-silver-300">
+                      <p className="mt-1 text-sm text-silver-300">
                         {profile.location}
                       </p>
                     </div>
@@ -342,12 +342,12 @@ export default function ExperienceShell() {
                   {profile.specs.map((spec) => (
                     <div
                       key={spec.label}
-                      className="flex items-baseline justify-between gap-4 py-4"
+                      className="flex items-baseline justify-between gap-4 py-2.5"
                     >
-                      <dt className="hud-label text-xs text-silver-300 sm:text-[13px]">
+                      <dt className="hud-label text-xs text-silver-300">
                         {spec.label}
                       </dt>
-                      <dd className="text-right font-mono text-[15px] text-pure sm:text-base">
+                      <dd className="text-right font-mono text-sm text-pure">
                         {spec.value}
                       </dd>
                     </div>

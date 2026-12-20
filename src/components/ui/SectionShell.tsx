@@ -25,7 +25,7 @@ export default function SectionShell({
     <section
       id={id}
       aria-labelledby={labelId}
-      className={`relative flex min-h-[100svh] w-full flex-col justify-center px-5 pb-14 pt-20 sm:px-8 lg:pl-14 lg:pr-20 ${className}`}
+      className={`relative flex min-h-[100svh] w-full flex-col justify-center px-5 pb-14 pt-20 sm:px-8 lg:pl-14 lg:pr-32 ${className}`}
     >
       <div
         className={`mx-auto w-full max-w-[1180px] ${align === 'center' ? 'text-center' : ''}`}

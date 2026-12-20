@@ -25,13 +25,13 @@ export default function SectionShell({
     <section
       id={id}
       aria-labelledby={labelId}
-      className={`relative flex min-h-[100svh] w-full flex-col justify-center px-5 pb-16 pt-24 sm:px-8 lg:px-14 ${className}`}
+      className={`relative flex min-h-[100svh] w-full flex-col justify-center px-5 pb-14 pt-20 sm:px-8 lg:pl-14 lg:pr-20 ${className}`}
     >
       <div
-        className={`mx-auto w-full max-w-shell ${align === 'center' ? 'text-center' : ''}`}
+        className={`mx-auto w-full max-w-[1180px] ${align === 'center' ? 'text-center' : ''}`}
       >
         <div
-          className={`mb-2.5 inline-flex items-center gap-3 hud-label text-silver-300 ${
+          className={`mb-2 inline-flex items-center gap-3 hud-label text-silver-300 ${
             align === 'center' ? 'justify-center' : ''
           }`}
         >
@@ -40,11 +40,11 @@ export default function SectionShell({
           <span>{eyebrow}</span>
         </div>
 
-        <h2 id={labelId} className="chapter-display max-w-4xl">
+        <h2 id={labelId} className="chapter-display max-w-3xl">
           {title}
         </h2>
 
-        <div className="mt-6">{children}</div>
+        <div className="mt-5">{children}</div>
       </div>
     </section>
   );

@@ -267,11 +267,11 @@ export default function ExperienceShell() {
         >
           <div className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
             <div className="flex h-full flex-col gap-4 lg:col-span-6">
-              <div className="hud-frame flex flex-1 flex-col justify-center space-y-3.5 p-5 sm:p-6">
+              <div className="hud-frame flex flex-1 flex-col justify-center space-y-3 p-4 sm:p-5">
                 {profile.aboutParagraphs.map((paragraph, idx) => (
                   <p
                     key={idx}
-                    className="text-sm leading-relaxed text-silver-100 sm:text-[1rem]"
+                    className="text-sm leading-relaxed text-silver-100"
                   >
                     {paragraph}
                   </p>
@@ -317,7 +317,7 @@ export default function ExperienceShell() {
               <div className="hud-frame flex h-full flex-col justify-between p-5 sm:p-6">
                 {profile.photoPath ? (
                   <div className="mb-4 flex flex-col gap-4 border-b border-metal-700 pb-4 sm:flex-row sm:items-center sm:gap-5">
-                    <div className="h-24 w-24 shrink-0 overflow-hidden border border-metal-500/90 bg-ink ring-1 ring-signal/25 sm:h-28 sm:w-28">
+                    <div className="h-20 w-20 shrink-0 overflow-hidden border border-metal-500/90 bg-ink ring-1 ring-signal/25 sm:h-24 sm:w-24">
                       <img
                         src={profile.photoPath}
                         alt={`Portrait of ${profile.fullName}`}
@@ -342,12 +342,12 @@ export default function ExperienceShell() {
                   {profile.specs.map((spec) => (
                     <div
                       key={spec.label}
-                      className="flex items-baseline justify-between gap-4 py-2.5"
+                      className="flex items-baseline justify-between gap-4 py-2"
                     >
-                      <dt className="hud-label text-xs text-silver-300">
+                      <dt className="hud-label text-[11px] text-silver-300">
                         {spec.label}
                       </dt>
-                      <dd className="text-right font-mono text-sm text-pure">
+                      <dd className="text-right font-mono text-xs text-pure sm:text-sm">
                         {spec.value}
                       </dd>
                     </div>
@@ -461,9 +461,9 @@ export default function ExperienceShell() {
                 ))}
               </ul>
             ) : (
-              /* Clean, minimal 4-column typographic layout inside a single calm frame */
-              <div className="hud-frame p-7 sm:p-9">
-                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              /* Clean, compact 4-column typographic layout leaving generous 3D canvas around it */
+              <div className="hud-frame p-5 sm:p-6">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {SKILL_CATEGORIES.filter(
                     (cat) => skillFilter === 'all' || skillFilter === cat.id
                   ).map((cat) => {
@@ -473,7 +473,7 @@ export default function ExperienceShell() {
                         <p className="border-b border-metal-700/80 pb-2.5 hud-label text-xs text-signal-soft">
                           {cat.label}
                         </p>
-                        <ul className="space-y-2.5" aria-label={cat.label}>
+                        <ul className="space-y-1.5" aria-label={cat.label}>
                           {catSkills.map((skill) => {
                             const active = selectedSkillId === skill.id;
                             return (
@@ -483,7 +483,7 @@ export default function ExperienceShell() {
                                   onClick={() =>
                                     setSelectedSkillId(active ? null : skill.id)
                                   }
-                                  className={`group flex w-full items-center justify-between text-left text-base transition ${
+                                  className={`group flex w-full items-center justify-between text-left text-sm transition ${
                                     active
                                       ? 'font-semibold text-pure'
                                       : 'text-silver-100 hover:text-pure'

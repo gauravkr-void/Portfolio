@@ -88,16 +88,19 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
 
     const p = liveMotion.smoothProgress;
 
-    // Frame the Core cleanly on the RIGHT side during Hero with generous space
-    // between GAURAV and the outer orbit rings; ease back to center toward About.
+    // Frame the Core + its attached blue pedestal cleanly BACK & RIGHT during Hero
+    // so the entire ring system and plate stay unclipped inside the viewport with
+    // generous breathing room from both GAURAV and the top/bottom HUD chrome.
     const heroWeight = Math.max(0, 1 - p * 4.5);
+    const heroFade = Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.05, 0.2));
     const desktopRightOffset =
-      size.width >= 1200 ? 3.55 : size.width >= 900 ? 2.95 : size.width >= 768 ? 2.0 : 0;
-    const targetX = desktopRightOffset * Math.max(0, 1 - THREE.MathUtils.smoothstep(p, 0.05, 0.2));
+      size.width >= 1200 ? 4.35 : size.width >= 900 ? 3.45 : size.width >= 768 ? 2.2 : 0;
+    const targetX = desktopRightOffset * heroFade;
+    const targetZ = (size.width >= 768 ? -2.8 : -2.2) * heroFade;
     root.position.x = THREE.MathUtils.lerp(root.position.x, targetX, 1 - Math.exp(-5 * dt));
+    root.position.z = THREE.MathUtils.lerp(root.position.z, targetZ, 1 - Math.exp(-5 * dt));
 
-    // Smoothly fade the pedestal away once the user leaves the Hero
-    const heroScale = size.width >= 900 ? 0.84 + THREE.MathUtils.smoothstep(p, 0.05, 0.2) * 0.16 : 0.78;
+    const heroScale = size.width >= 900 ? 0.78 + (1 - heroFade) * 0.22 : 0.72;
     root.scale.setScalar(heroScale);
 
     // Gentle tilt toward pointer on hero, calmer when passing through

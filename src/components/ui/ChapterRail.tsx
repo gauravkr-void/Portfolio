@@ -42,11 +42,7 @@ export default function ChapterRail() {
               className="group flex min-h-[24px] items-center gap-2 text-right transition-colors"
             >
               <span
-                className={`hud-label text-[11px] transition-opacity ${
-                  isActive
-                    ? 'text-pure opacity-100'
-                    : 'text-silver-300 opacity-0 group-hover:opacity-90 group-focus-visible:opacity-100'
-                }`}
+                className="pointer-events-none border border-metal-700 bg-ink px-2 py-0.5 hud-label text-[10px] text-pure opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
               >
                 {item.index} {item.label}
               </span>

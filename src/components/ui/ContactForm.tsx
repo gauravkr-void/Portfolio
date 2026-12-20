@@ -67,7 +67,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="hud-frame space-y-5 p-6 sm:p-8"
+      className="hud-frame flex h-full flex-col justify-between space-y-5 p-6 sm:p-7"
       aria-label="Contact form"
     >
       {/* Hidden honeypot input for spam bots */}

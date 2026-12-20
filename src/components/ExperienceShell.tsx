@@ -583,13 +583,13 @@ export default function ExperienceShell() {
           eyebrow="Contact · Signal Array"
           title={profile.contactHeadline}
         >
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-5">
-              <p className="max-w-md text-base leading-relaxed text-silver-100/88">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            <div className="flex h-full flex-col justify-between gap-4 lg:col-span-5">
+              <p className="max-w-md text-base leading-relaxed text-silver-100">
                 {profile.contactSubtext}
               </p>
 
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
                 {socials.map((social) => {
                   const Icon =
                     social.id === 'github'
@@ -635,7 +635,7 @@ export default function ExperienceShell() {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="flex flex-col lg:col-span-7">
               <ContactForm />
             </div>
           </div>
@@ -643,7 +643,7 @@ export default function ExperienceShell() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-metal-700/70 bg-void/90 px-4 py-8 sm:px-8 lg:px-14">
+      <footer className="relative z-10 border-t border-metal-700/70 bg-void/90 px-4 pb-12 pt-6 sm:px-8 lg:px-14">
         <div className="mx-auto flex max-w-shell flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="hud-label text-[10px] text-silver-300">
             © {new Date().getFullYear()} {siteConfig.copyrightHolder} · {profile.location}

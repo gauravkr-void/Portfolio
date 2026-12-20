@@ -583,56 +583,54 @@ export default function ExperienceShell() {
           eyebrow="Contact · Signal Array"
           title={profile.contactHeadline}
         >
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-            <div className="flex h-full flex-col justify-between gap-4 lg:col-span-5">
-              <p className="max-w-md text-base leading-relaxed text-silver-100">
-                {profile.contactSubtext}
-              </p>
+          <p className="mb-6 max-w-2xl text-base leading-relaxed text-silver-100">
+            {profile.contactSubtext}
+          </p>
 
-              <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
-                {socials.map((social) => {
-                  const Icon =
-                    social.id === 'github'
-                      ? Github
-                      : social.id === 'linkedin'
-                      ? Linkedin
-                      : Mail;
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.href}
-                      target={social.external ? '_blank' : undefined}
-                      rel={social.external ? 'noopener noreferrer' : undefined}
-                      className="group flex min-h-[54px] items-center justify-between border border-metal-700 bg-ink px-5 py-3.5 transition hover:border-signal hover:bg-signal hover:text-void"
+          <div className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+            <div className="flex flex-col gap-3 lg:col-span-5">
+              {socials.map((social) => {
+                const Icon =
+                  social.id === 'github'
+                    ? Github
+                    : social.id === 'linkedin'
+                    ? Linkedin
+                    : Mail;
+                return (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target={social.external ? '_blank' : undefined}
+                    rel={social.external ? 'noopener noreferrer' : undefined}
+                    className="group flex min-h-[54px] flex-1 items-center justify-between border border-metal-700 bg-ink px-5 py-3.5 transition hover:border-signal hover:bg-signal hover:text-void"
+                  >
+                    <span className="inline-flex items-center gap-3 hud-label text-pure group-hover:text-void">
+                      <Icon className="h-4 w-4 text-signal-soft group-hover:text-void" aria-hidden="true" />
+                      <span>{social.label}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-silver-300 transition group-hover:translate-x-1 group-hover:text-void"
                     >
-                      <span className="inline-flex items-center gap-3 hud-label text-pure">
-                        <Icon className="h-4 w-4 text-signal-soft" aria-hidden="true" />
-                        <span>{social.label}</span>
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="text-silver-300 transition group-hover:translate-x-1 group-hover:text-pure"
-                      >
-                        →
-                      </span>
-                    </a>
-                  );
-                })}
+                      →
+                    </span>
+                  </a>
+                );
+              })}
 
-                <a
-                  href={profile.resumePath}
-                  download="Gaurav_Kumar_Resume.pdf"
-                  className="group flex min-h-[54px] items-center justify-between border border-signal/70 bg-ink px-5 py-3.5 transition hover:bg-signal hover:text-void"
-                >
-                  <span className="inline-flex items-center gap-3 hud-label text-pure group-hover:text-void">
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>Download Resume</span>
-                  </span>
-                  <span aria-hidden="true" className="text-pure group-hover:text-void">
-                    ↓
-                  </span>
-                </a>
-              </div>
+              <a
+                href={profile.resumePath}
+                download="Gaurav_Kumar_Resume.pdf"
+                className="group flex min-h-[54px] flex-1 items-center justify-between border border-signal/70 bg-ink px-5 py-3.5 transition hover:bg-signal hover:text-void"
+              >
+                <span className="inline-flex items-center gap-3 hud-label text-pure group-hover:text-void">
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </span>
+                <span aria-hidden="true" className="text-pure group-hover:text-void">
+                  ↓
+                </span>
+              </a>
             </div>
 
             <div className="flex flex-col lg:col-span-7">

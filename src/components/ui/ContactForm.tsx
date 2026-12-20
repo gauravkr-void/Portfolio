@@ -67,7 +67,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="hud-frame flex h-full flex-col justify-between space-y-5 p-6 sm:p-7"
+      className="hud-frame flex h-full flex-col justify-between gap-4 p-5 sm:p-6"
       aria-label="Contact form"
     >
       {/* Hidden honeypot input for spam bots */}
@@ -142,7 +142,7 @@ export default function ContactForm() {
         <textarea
           id="contact-message"
           name="message"
-          rows={5}
+          rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}

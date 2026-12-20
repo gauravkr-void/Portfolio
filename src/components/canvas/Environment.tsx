@@ -58,7 +58,7 @@ export default function SceneEnvironment({ tier, theme }: SceneEnvironmentProps)
       <fogExp2 attach="fog" args={[isLight ? '#bdc8d6' : '#02040a', isLight ? 0.015 : 0.022]} />
 
       {/* Balanced ambient lift for both Night and cool-grey Day scenes */}
-      <ambientLight intensity={isLight ? 0.95 : 0.22} color={isLight ? '#f1f5f9' : '#b7c6db'} />
+      <ambientLight intensity={isLight ? 0.95 : 0.48} color={isLight ? '#f1f5f9' : '#c8d8f0'} />
 
       {/* Cool directional key light from upper-left */}
       <directionalLight

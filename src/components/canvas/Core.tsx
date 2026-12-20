@@ -188,11 +188,13 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
       >
         <cylinderGeometry args={[0.022, 0.022, 1, 6]} />
         <meshPhysicalMaterial
-          color={isLight ? '#475569' : '#1b212b'}
-          metalness={isLight ? 0.55 : 0.9}
-          roughness={isLight ? 0.38 : 0.32}
-          clearcoat={0.3}
-          clearcoatRoughness={0.28}
+          color={isLight ? '#475569' : '#647791'}
+          emissive={isLight ? '#000000' : '#1b3556'}
+          emissiveIntensity={isLight ? 0 : 0.42}
+          metalness={isLight ? 0.55 : 0.78}
+          roughness={isLight ? 0.38 : 0.3}
+          clearcoat={0.35}
+          clearcoatRoughness={0.25}
         />
       </instancedMesh>
 
@@ -200,35 +202,39 @@ export default function Core({ reducedMotion, theme }: CoreProps) {
       <mesh>
         <icosahedronGeometry args={[1.25, 0]} />
         <meshBasicMaterial
-          color="#3d7bff"
+          color={isLight ? '#3b82f6' : '#5e95ff'}
           wireframe
           transparent
-          opacity={0.14}
+          opacity={isLight ? 0.22 : 0.3}
         />
       </mesh>
 
       {/* Three concentric thin metallic rings (2.2, 2.9, 3.6) */}
       <mesh ref={ring1Ref} rotation={[Math.PI / 3.1, 0.4, 0]}>
-        <torusGeometry args={[2.2, 0.016, 12, 120]} />
+        <torusGeometry args={[2.2, 0.018, 12, 120]} />
         <meshPhysicalMaterial
-          color={isLight ? '#64748b' : '#323b48'}
-          metalness={isLight ? 0.5 : 0.9}
+          color={isLight ? '#64748b' : '#859ab5'}
+          emissive={isLight ? '#000000' : '#1f324a'}
+          emissiveIntensity={isLight ? 0 : 0.45}
+          metalness={isLight ? 0.5 : 0.78}
           roughness={isLight ? 0.4 : 0.28}
           clearcoat={0.3}
         />
       </mesh>
 
       <mesh ref={ring2Ref} rotation={[-Math.PI / 4.2, Math.PI / 5, 0.2]}>
-        <torusGeometry args={[2.9, 0.012, 12, 140]} />
-        <meshBasicMaterial color={isLight ? '#2563eb' : '#3d7bff'} transparent opacity={isLight ? 0.65 : 0.55} />
+        <torusGeometry args={[2.9, 0.015, 12, 140]} />
+        <meshBasicMaterial color={isLight ? '#2563eb' : '#60a5fa'} transparent opacity={isLight ? 0.65 : 0.85} />
       </mesh>
 
       <mesh ref={ring3Ref} rotation={[Math.PI / 2.2, -0.35, 0.6]}>
-        <torusGeometry args={[3.6, 0.014, 12, 160]} />
+        <torusGeometry args={[3.6, 0.016, 12, 160]} />
         <meshPhysicalMaterial
-          color={isLight ? '#64748b' : '#1b212b'}
-          metalness={isLight ? 0.45 : 0.9}
-          roughness={isLight ? 0.44 : 0.36}
+          color={isLight ? '#64748b' : '#5e7390'}
+          emissive={isLight ? '#000000' : '#18304d'}
+          emissiveIntensity={isLight ? 0 : 0.38}
+          metalness={isLight ? 0.45 : 0.75}
+          roughness={isLight ? 0.44 : 0.34}
           clearcoat={0.25}
         />
       </mesh>
